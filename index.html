@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rara Kholillah – Portfolio</title>
+
+  <!-- Google Fonts: DM Serif Display (display) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+       Palette: deep navy #0B1B33, slate-blue #1E3A5F, sky accent #4DA8DA,
+                warm off-white #F5F7FA, soft card #EEF2F8, muted text #6B7A99
+    ============================================================ */
+    :root {
+      --navy:       #0B1B33;
+      --slate:      #1E3A5F;
+      --accent:     #4DA8DA;
+      --accent-dim: #3A8BB8;
+      --light:      #F5F7FA;
+      --card-bg:    #EEF2F8;
+      --muted:      #6B7A99;
+      --text:       #1A2540;
+      --white:      #FFFFFF;
+
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+
+      --shadow-card: 0 4px 24px rgba(11,27,51,.09);
+      --shadow-hover: 0 8px 32px rgba(11,27,51,.16);
+
+      --nav-h: 68px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--light);
+      line-height: 1.7;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(11, 27, 51, 0.97);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    /* Logo text */
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--white);
+      letter-spacing: .02em;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    /* Desktop links */
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,.75);
+      font-size: .875rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hamburger (mobile) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav drawer */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      top: var(--nav-h); left: 0; right: 0;
+      background: var(--navy);
+      padding: 1.5rem 5%;
+      gap: 1.25rem;
+      z-index: 999;
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: rgba(255,255,255,.8);
+      font-size: 1rem;
+      font-weight: 500;
+      padding: .5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+
+    /* ============================================================
+       SECTION UTILITY
+    ============================================================ */
+    section { padding: 100px 5%; }
+
+    /* Alternating section backgrounds */
+    section:nth-child(odd)  { background: var(--light); }
+    section:nth-child(even) { background: var(--white); }
+
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--accent);
+      margin-bottom: .75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    .max-w { max-width: 1200px; margin: 0 auto; }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .8rem 1.8rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: .9rem;
+      transition: transform .2s, box-shadow .2s, background .2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+      box-shadow: 0 4px 18px rgba(77,168,218,.35);
+    }
+    .btn-primary:hover {
+      background: var(--accent-dim);
+      box-shadow: 0 6px 24px rgba(77,168,218,.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,.5);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #home {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      padding-top: calc(var(--nav-h) + 60px);
+      padding-bottom: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle grid pattern in hero */
+    #home::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(77,168,218,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(77,168,218,.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    /* Glowing orb — signature element */
+    #home::after {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(77,168,218,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-text { flex: 1; }
+
+    .hero-eyebrow {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero-role {
+      font-size: clamp(.95rem, 1.8vw, 1.1rem);
+      color: rgba(255,255,255,.6);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .hero-desc {
+      font-size: .975rem;
+      color: rgba(255,255,255,.55);
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    /* Photo placeholder */
+    .hero-photo {
+      flex-shrink: 0;
+      width: 300px; height: 360px;
+      border-radius: var(--radius-lg);
+      background: var(--slate);
+      border: 2px solid rgba(77,168,218,.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      color: rgba(255,255,255,.3);
+      font-size: .8rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* To add your photo: uncomment the <img> tag inside .hero-photo and set src to your image file */
+    .hero-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      position: absolute; inset: 0;
+    }
+
+    .hero-photo-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: rgba(77,168,218,.15);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-photo-icon svg { width: 32px; height: 32px; fill: rgba(77,168,218,.5); }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      border: 1px solid rgba(11,27,51,.06);
+    }
+
+    .about-info-row {
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+      padding: .75rem 0;
+      border-bottom: 1px solid rgba(11,27,51,.06);
+    }
+    .about-info-row:last-child { border-bottom: none; }
+
+    .about-info-label {
+      width: 110px;
+      flex-shrink: 0;
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--muted);
+      padding-top: .15rem;
+    }
+
+    .about-info-value { font-size: .925rem; color: var(--text); }
+    .about-info-value a { color: var(--accent); }
+    .about-info-value a:hover { text-decoration: underline; }
+
+    .about-text-block p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: .975rem;
+    }
+
+    .gpa-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: linear-gradient(135deg, var(--accent) 0%, #2D7DB5 100%);
+      color: var(--white);
+      border-radius: 50px;
+      padding: .4rem 1.1rem;
+      font-size: .825rem;
+      font-weight: 700;
+      margin-top: 1.5rem;
+    }
+
+    /* ============================================================
+       SKILLS
+    ============================================================ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .skill-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      border: 1px solid rgba(11,27,51,.07);
+      box-shadow: var(--shadow-card);
+      transition: box-shadow .25s, transform .25s;
+    }
+    .skill-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-4px);
+    }
+
+    .skill-card-title {
+      font-weight: 700;
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+    .skill-tag {
+      background: var(--card-bg);
+      border: 1px solid rgba(11,27,51,.08);
+      color: var(--text);
+      font-size: .8rem;
+      font-weight: 500;
+      padding: .35rem .85rem;
+      border-radius: 50px;
+      transition: background .2s, color .2s;
+    }
+    .skill-tag:hover {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    /* ============================================================
+       PROJECTS
+    ============================================================ */
+    .project-group-label {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .project-group-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(11,27,51,.1);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .project-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      border: 1px solid rgba(11,27,51,.07);
+      box-shadow: var(--shadow-card);
+      transition: box-shadow .25s, transform .25s;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+    .project-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-4px);
+    }
+
+    .project-icon {
+      width: 44px; height: 44px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(77,168,218,.15), rgba(30,58,95,.15));
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: .25rem;
+    }
+    .project-icon svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.8; }
+
+    .project-card h3 {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    .project-card p {
+      font-size: .875rem;
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    /* ============================================================
+       EXPERIENCE (TIMELINE)
+    ============================================================ */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      max-width: 800px;
+    }
+
+    /* Vertical line */
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px; top: 6px; bottom: 6px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), rgba(77,168,218,.1));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    /* Dot */
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.85rem; top: .5rem;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--light);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .timeline-period {
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--accent);
+      margin-bottom: .35rem;
+    }
+
+    .timeline-role {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: .2rem;
+    }
+
+    .timeline-desc {
+      font-size: .9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       GALLERY
+    ============================================================ */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--card-bg);
+      position: relative;
+      cursor: pointer;
+      border: 1px solid rgba(11,27,51,.07);
+    }
+
+    /* To add a photo: replace the .gallery-placeholder div with <img src="your-file.jpg" alt="caption" /> */
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .35s;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      color: var(--muted);
+      font-size: .8rem;
+      background: var(--card-bg);
+    }
+    .gallery-placeholder svg { width: 32px; height: 32px; opacity: .35; }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(11,27,51,.8));
+      color: var(--white);
+      font-size: .8rem;
+      font-weight: 500;
+      padding: 1.2rem .9rem .7rem;
+      transform: translateY(100%);
+      transition: transform .3s;
+    }
+    .gallery-item:hover .gallery-caption { transform: translateY(0); }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    #contact { background: var(--navy) !important; }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    #contact .section-title { color: var(--white); }
+    #contact .section-label { color: var(--accent); }
+    #contact .section-sub   { color: rgba(255,255,255,.5); }
+
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+
+    .contact-link-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: rgba(255,255,255,.7);
+      font-size: .9rem;
+      transition: color .2s;
+    }
+    .contact-link-item:hover { color: var(--accent); }
+
+    .contact-link-icon {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,.07);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-link-icon svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 2; }
+
+    /* Contact form */
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+    .form-field { display: flex; flex-direction: column; gap: .4rem; }
+
+    .form-field label {
+      font-size: .8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: rgba(255,255,255,.45);
+    }
+
+    .form-field input,
+    .form-field textarea {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-sm);
+      padding: .8rem 1rem;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .2s, background .2s;
+      resize: none;
+    }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: rgba(255,255,255,.25); }
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--accent);
+      background: rgba(77,168,218,.06);
+    }
+    .form-field textarea { min-height: 120px; }
+
+    /* Success toast */
+    .toast {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      background: var(--accent);
+      color: var(--white);
+      font-size: .9rem;
+      font-weight: 600;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 8px 32px rgba(77,168,218,.4);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform .35s, opacity .35s;
+      z-index: 9999;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,.06);
+      text-align: center;
+      padding: 2rem 5%;
+      font-size: .8rem;
+      color: rgba(255,255,255,.3);
+    }
+    footer span { color: var(--accent); }
+
+    /* ============================================================
+       SCROLL-REVEAL UTILITY
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 900px) {
+      .about-grid   { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-inner   { flex-direction: column-reverse; text-align: center; gap: 2rem; }
+      .hero-cta     { justify-content: center; }
+      .hero-desc    { margin: 0 auto 2.5rem; }
+      .hero-photo   { width: 220px; height: 260px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    @media (max-width: 720px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links    { display: none; }
+      .hamburger    { display: flex; }
+      section       { padding: 72px 5%; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .hero-name    { font-size: 2.2rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav>
+    <div class="nav-logo">Rara <span>Portfolio</span></div>
+
+    <!-- Desktop navigation links -->
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <!-- Hamburger button for mobile -->
+    <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile navigation drawer -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home"       onclick="closeMobile()">Home</a>
+    <a href="#about"      onclick="closeMobile()">About</a>
+    <a href="#skills"     onclick="closeMobile()">Skills</a>
+    <a href="#projects"   onclick="closeMobile()">Projects</a>
+    <a href="#experience" onclick="closeMobile()">Experience</a>
+    <a href="#gallery"    onclick="closeMobile()">Gallery</a>
+    <a href="#contact"    onclick="closeMobile()">Contact</a>
+  </div>
+
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section id="home">
+    <div class="max-w hero-inner">
+
+      <!-- Hero text content -->
+      <div class="hero-text">
+        <p class="hero-eyebrow">Information Systems · Bakrie University</p>
+
+        <h1 class="hero-name">Rara<br>Kholillah</h1>
+
+        <p class="hero-role">
+          Information Systems Student<br>
+          Business Intelligence Enthusiast&nbsp;·&nbsp;Future Business Analyst
+        </p>
+
+        <p class="hero-desc">
+          Information Systems student at Bakrie University with interests in
+          business analysis, business intelligence, data visualization, and
+          system development.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact"  class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+
+      <!-- Profile photo
+           To use your own photo:
+           1. Put your image file (e.g. photo.jpg) in the same folder as index.html
+           2. Remove the comment tags below and set src="photo.jpg"
+           3. Delete the .hero-photo-icon div and the <span> below it -->
+      <div class="hero-photo">
+            <img src="Pas Foto.jpg" alt="Rara Kholillah" />
+        </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section id="about">
+    <div class="max-w">
+      <span class="section-label reveal">About Me</span>
+      <h2 class="section-title reveal">Getting to Know Rara</h2>
+
+      <div class="about-grid">
+
+        <!-- Biodata card -->
+        <div class="about-card reveal">
+          <div class="about-info-row">
+            <span class="about-info-label">Name</span>
+            <span class="about-info-value">Rara Kholillah</span>
+          </div>
+          <div class="about-info-row">
+            <span class="about-info-label">University</span>
+            <span class="about-info-value">Bakrie University</span>
+          </div>
+          <div class="about-info-row">
+            <span class="about-info-label">Major</span>
+            <span class="about-info-value">Information Systems</span>
+          </div>
+          <div class="about-info-row">
+            <span class="about-info-label">Location</span>
+            <span class="about-info-value">Jakarta, Indonesia</span>
+          </div>
+          <div class="about-info-row">
+            <span class="about-info-label">Email</span>
+            <span class="about-info-value">
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kholillahrara2@gmail.com" target="_blank" rel="noopener">
+  kholillahrara2@gmail.com
+</a>
+            </span>
+          </div>
+          <div class="about-info-row">
+            <span class="about-info-label">LinkedIn</span>
+            <span class="about-info-value">
+              <a href="https://www.linkedin.com/in/rarakholillah" target="_blank" rel="noopener">rara-kholillah</a>
+            </span>
+          </div>
+
+          <!-- GPA badge -->
+          <div class="gpa-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            GPA 3.81 / 4.00
+          </div>
+        </div>
+
+        <!-- Bio text -->
+        <div class="about-text-block reveal">
+          <p>
+            I am an Information Systems student at Bakrie University with a strong interest
+            in business analysis, business intelligence, system development, and data
+            visualization.
+          </p>
+          <p>
+            I have hands-on experience building dashboards, modeling business processes,
+            implementing ERP systems using Odoo, and developing both desktop and mobile
+            applications.
+          </p>
+          <p>
+            Through my roles as a Teaching Assistant and active membership in student
+            organizations, I have developed strong collaboration, technical communication,
+            and problem-solving skills in fast-paced environments.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SKILLS
+  ============================================================ -->
+  <section id="skills">
+    <div class="max-w">
+      <span class="section-label reveal">What I Work With</span>
+      <h2 class="section-title reveal">Skills</h2>
+      <p class="section-sub reveal">
+        A mix of technical tools, business frameworks, and soft skills developed
+        through coursework, projects, and organizational experience.
+      </p>
+
+      <div class="skills-grid">
+
+        <!-- Technical Skills card -->
+        <div class="skill-card reveal">
+          <p class="skill-card-title">Technical Skills</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Power BI</span>
+            <span class="skill-tag">Tableau</span>
+            <span class="skill-tag">Microsoft Excel</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">Odoo ERP</span>
+            <span class="skill-tag">BPMN</span>
+            <span class="skill-tag">UML</span>
+            <span class="skill-tag">Bizagi</span>
+            <span class="skill-tag">Camunda</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">Canva</span>
+            <span class="skill-tag">draw.io</span>
+            <span class="skill-tag">Visual Studio</span>
+            <span class="skill-tag">QGIS</span>
+          </div>
+        </div>
+
+        <!-- Business & Analytical Skills card -->
+        <div class="skill-card reveal">
+          <p class="skill-card-title">Business &amp; Analytical</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Business Process Modeling</span>
+            <span class="skill-tag">System Analysis</span>
+            <span class="skill-tag">Data Visualization</span>
+            <span class="skill-tag">Dashboard Development</span>
+            <span class="skill-tag">Data Processing</span>
+          </div>
+        </div>
+
+        <!-- Soft Skills card -->
+        <div class="skill-card reveal">
+          <p class="skill-card-title">Soft Skills</p>
+          <div class="skill-tags">
+            <span class="skill-tag">Communication</span>
+            <span class="skill-tag">Critical Thinking</span>
+            <span class="skill-tag">Team Collaboration</span>
+            <span class="skill-tag">Public Speaking</span>
+            <span class="skill-tag">Time Management</span>
+            <span class="skill-tag">Continuous Learning</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PROJECTS
+  ============================================================ -->
+  <section id="projects">
+    <div class="max-w">
+      <span class="section-label reveal">What I've Built</span>
+      <h2 class="section-title reveal">Projects</h2>
+      <p class="section-sub reveal">
+        A collection of individual and team projects spanning desktop apps,
+        mobile apps, BI dashboards, and process modeling.
+      </p>
+
+      <!-- Individual Projects -->
+      <p class="project-group-label reveal">Individual Projects</p>
+      <div class="project-grid">
+
+        <div class="project-card reveal">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M8 8h8M8 16h5"/></svg>
+          </div>
+          <h3>Paluhangku Desktop Application</h3>
+          <p>
+            A desktop application for reporting bullying cases in Indonesia,
+            built with Visual Studio and MySQL. Includes full system documentation
+            such as DFD, ERD, and flowcharts.
+          </p>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <h3>My Cup Android Application</h3>
+          <p>
+            An Android-based café ordering app with a simple ordering system.
+            UI was designed in Figma and developed using Visual Studio Code.
+          </p>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3"/><rect x="9" y="11" width="14" height="10" rx="1"/><path d="M13 16h5M16 13v6"/></svg>
+          </div>
+          <h3>Vroom – Car Rental Application</h3>
+          <p>
+            An internal car rental system for employees, developed using Java
+            Swing in NetBeans with booking and admin management features.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Team Projects -->
+      <p class="project-group-label reveal">Team Projects</p>
+      <div class="project-grid">
+
+        <div class="project-card reveal">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Discussion Room Booking App</h3>
+          <p>
+            A web application that helps Bakrie University students book
+            discussion rooms. Includes full UML documentation: Use Case,
+            Activity, Sequence, and Class Diagrams.
+          </p>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg>
+          </div>
+          <h3>Business Process Modeling &amp; Notation</h3>
+          <p>
+            Redesigned Skin+'s business processes from As-Is to To-Be using
+            BPMN, Bizagi, and Camunda. Simulation results showed a 25% faster
+            process completion time.
+          </p>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-icon">
+            <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          </div>
+          <h3>Business Intelligence Dashboard</h3>
+          <p>
+            An interactive dashboard for analyzing sales and business
+            performance data using Power BI and Excel, displaying KPIs,
+            sales trends, and customer performance analytics.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       EXPERIENCE
+  ============================================================ -->
+  <section id="experience">
+    <div class="max-w">
+      <span class="section-label reveal">Where I've Contributed</span>
+      <h2 class="section-title reveal">Experience</h2>
+      <p class="section-sub reveal">
+        Academic, organizational, and teaching roles that shaped how I think
+        about systems, people, and communication.
+      </p>
+
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+          <p class="timeline-period">Apr – Jul 2025</p>
+          <p class="timeline-role">Teaching Assistant – Visual Programming Course</p>
+          <p class="timeline-desc">
+            Assisted students during lab sessions with debugging and programming
+            concepts, and supported technical discussions between the lecturer
+            and students.
+          </p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <p class="timeline-period">Sep – Dec 2025</p>
+          <p class="timeline-role">Teaching Assistant – Management Information Systems Course</p>
+          <p class="timeline-desc">
+            Guided students in using Odoo ERP across the Accounting, Inventory,
+            Purchase, Manufacturing, Sales, and Website modules, and explained
+            P2P and O2C business processes.
+          </p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <p class="timeline-period">Jun 2024 – Present</p>
+          <p class="timeline-role">Head of Media &amp; Information Division – IS Student Association</p>
+          <p class="timeline-desc">
+            Managed social media content, created digital promotional materials,
+            posters, and publication designs, and supported seminars and
+            organizational events.
+          </p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <p class="timeline-period">Aug 2025 – Apr 2026</p>
+          <p class="timeline-role">Staff Public Relations – IEEE Student Branch</p>
+          <p class="timeline-desc">
+            Maintained communication with external organizations and media
+            partners, and managed organizational correspondence via email and
+            digital platforms.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       GALLERY
+  ============================================================ -->
+  <section id="gallery">
+    <div class="max-w">
+      <span class="section-label reveal">In Pictures</span>
+      <h2 class="section-title reveal">Gallery</h2>
+      <p class="section-sub reveal">
+  Selected documentation from my academic projects, organization activities, and campus experiences.
+</p>
+
+      <div class="gallery-grid">
+
+        <!-- Gallery photo 1 -->
+<div class="gallery-item reveal">
+  <img src="Generator.jpeg" alt="Organization Activity" />
+  <div class="gallery-caption">Organization Activity</div>
+</div>
+
+<!-- Gallery photo 2 -->
+<div class="gallery-item reveal">
+  <img src="Project.jpeg" alt="Project Documentation" />
+  <div class="gallery-caption">Project Documentation</div>
+</div>
+
+<!-- Gallery photo 3 -->
+<div class="gallery-item reveal">
+  <img src="Campus event.jpeg" alt="Campus Event" />
+  <div class="gallery-caption">Campus Event</div>
+</div>
+
+        <!-- Gallery photo 4 -->
+<div class="gallery-item reveal">
+  <img src="WEBGIS.png" alt="WEBGIS Project" />
+  <div class="gallery-caption">WEBGIS Project</div>
+</div>
+
+        <!-- Gallery photo 5 -->
+<div class="gallery-item reveal">
+  <img src="Dashboard.png" alt="Dashboard Project" />
+  <div class="gallery-caption">Dashboard Project</div>
+</div>
+
+        <!-- Gallery photo 6 -->
+       <div class="gallery-item reveal">
+  <img src="image.png" alt="UI/UX Design" />
+  <div class="gallery-caption">Dashboard Project</div>
+</div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact">
+    <div class="max-w contact-inner">
+
+      <!-- Contact info left -->
+      <div>
+        <span class="section-label reveal">Get in Touch</span>
+        <h2 class="section-title reveal">Let's Connect</h2>
+        <p class="section-sub reveal">
+          Open to project discussions, collaborations, or just a friendly chat.
+          Feel free to reach out anytime!
+        </p>
+
+        <div class="contact-links">
+
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kholillahrara2@gmail.com" target="_blank" rel="noopener" class="contact-link-item reveal">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            kholillahrara2@gmail.com
+          </a>
+
+          <a href="https://www.linkedin.com/in/rarakholillah/" target="_blank" rel="noopener" class="contact-link-item reveal">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            linkedin.com/in/rara-kholillah
+          </a>
+
+          <div class="contact-link-item reveal">
+            <div class="contact-link-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            Jakarta, Indonesia
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Contact form right -->
+      <div class="contact-form reveal">
+        <div class="form-field">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your name" />
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="your@email.com" />
+        </div>
+
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="What's on your mind?"></textarea>
+        </div>
+
+        <button class="btn btn-primary" onclick="sendMessage()" style="align-self:flex-start;">
+          Send Message
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <p>© 2026 <span>Rara Kholillah</span> · Information Systems Student · Bakrie University</p>
+  </footer>
+
+
+  <!-- Toast notification (shown after form submit) -->
+  <div class="toast" id="toast">Message sent! I'll get back to you soon.</div>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ---- Mobile menu toggle ---- */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    function closeMobile() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    }
+
+
+    /* ---- Highlight active nav link on scroll ---- */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks  = document.querySelectorAll('.nav-links a');
+
+    function updateActiveLink() {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current
+          ? 'var(--accent)'
+          : '';
+      });
+    }
+    window.addEventListener('scroll', updateActiveLink, { passive: true });
+
+
+    /* ---- Scroll-reveal animation ---- */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer  = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+
+    /* ---- Contact form submit ---- */
+    function sendMessage() {
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Please fill in all fields before sending.');
+        return;
+      }
+
+      // No backend — show a confirmation toast instead
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+
+      // Clear the form
+      document.getElementById('name').value    = '';
+      document.getElementById('email').value   = '';
+      document.getElementById('message').value = '';
+    }
+  </script>
+
+</body>
+</html>
